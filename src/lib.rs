@@ -275,6 +275,12 @@ impl Storage {
         self.entry(name).is_some_and(|e| self.encoding.get(&e.ckey).is_some_and(|ek| self.index.contains_key(&<[u8; 9]>::try_from(&ek[..9]).unwrap())))
     }
 
+    /// Every name the root has, as it has it
+    /// (`War3.w3mod:Units/Human/Footman/Footman.mdx`).
+    pub fn names(&self) -> impl Iterator<Item = &str> {
+        self.entries.iter().map(|e| e.name.as_str())
+    }
+
     /// File `name`'s bytes (`War3.w3mod:Units/Human/Footman/Footman.mdx`).
     pub fn read(&self, name: &str) -> Result<Vec<u8>> {
         let e = self.entry(name).ok_or_else(|| Error(format!("{name}: not in the root")))?;
